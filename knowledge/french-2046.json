@@ -1,0 +1,158 @@
+{
+  "name": "Parler 2046 — mutation maximale, fiction Open Space",
+  "intensity": "maximale",
+  "notice": "Fiction linguistique volontairement radicale : français oral, codes du web et mots inventés. Ce parler ne prédit pas la langue réelle de 2046 ; le français clair reste la référence.",
+  "rules": [
+    "Réécrire toute la voix : rythme, syntaxe, contractions, images et vocabulaire ; pas un remplacement de quelques mots.",
+    "Préserver toutes les informations, noms propres, dates, quantités, limites, négations et hypothèses.",
+    "Mélanger français familier, codes du web et créations de 2046 sans imiter un accent ni caricaturer un groupe.",
+    "Expliquer les créations difficiles dans le glossaire."
+  ],
+  "references": [
+    {
+      "id": "robert-2026",
+      "title": "Le Robert · mots nouveaux 2026",
+      "url": "https://dictionnaire.lerobert.com/dis-moi-robert/raconte-moi-robert/top-10-mots-plus-etonnants/top-10-des-mots-nouveaux-du-petit-robert-edition-2026.html",
+      "scope": "Usages actuels : dinguerie, chill, c’est carré, pister. La langue de 2046 est inventée."
+    },
+    {
+      "id": "robert-ouf",
+      "title": "Le Robert · ouf",
+      "url": "https://dictionnaire.lerobert.com/definition/ouf",
+      "scope": "Verlan et registre familier actuels, utilisés comme inspiration stylistique."
+    }
+  ],
+  "terms": [
+    {
+      "term": "dinguerie",
+      "meaning": "Réaction familière à quelque chose de très surprenant ou remarquable.",
+      "origin": "usage contemporain",
+      "reference": "robert-2026"
+    },
+    {
+      "term": "chill",
+      "meaning": "Une ambiance détendue ou une manière calme de faire.",
+      "origin": "usage contemporain",
+      "reference": "robert-2026"
+    },
+    {
+      "term": "c’est carré",
+      "forms": [
+        "c'est carré"
+      ],
+      "meaning": "Façon familière de dire que quelque chose est bien réglé.",
+      "origin": "usage contemporain",
+      "reference": "robert-2026"
+    },
+    {
+      "term": "pister",
+      "meaning": "Comprendre, dans cet emploi familier.",
+      "origin": "usage contemporain",
+      "reference": "robert-2026"
+    },
+    {
+      "term": "de ouf",
+      "meaning": "Intensification familière issue du verlan.",
+      "origin": "usage contemporain",
+      "reference": "robert-ouf"
+    },
+    {
+      "term": "squad-synchro",
+      "forms": [
+        "squads-synchro"
+      ],
+      "meaning": "Équipe qui se coordonne, notamment à distance.",
+      "origin": "fiction 2046"
+    },
+    {
+      "term": "proto-boum",
+      "forms": [
+        "protos-boum"
+      ],
+      "meaning": "Prototype qui prend forme ; aucune réussite garantie dans ce mot.",
+      "origin": "fiction 2046"
+    },
+    {
+      "term": "répar’loop",
+      "forms": [
+        "répar'loop"
+      ],
+      "meaning": "Boucle de réparation et de réemploi.",
+      "origin": "fiction 2046"
+    },
+    {
+      "term": "mémo-flash",
+      "forms": [
+        "mémos-flash"
+      ],
+      "meaning": "Fragment d’archive remis en récit.",
+      "origin": "fiction 2046"
+    },
+    {
+      "term": "co-code",
+      "meaning": "Écriture de code en coopération.",
+      "origin": "fiction 2046"
+    },
+    {
+      "term": "compétence-up",
+      "forms": [
+        "compétences-up"
+      ],
+      "meaning": "Développement d’une compétence, sans score inventé.",
+      "origin": "fiction 2046"
+    },
+    {
+      "term": "taf augmenté",
+      "meaning": "Activité professionnelle qui peut évoluer avec des outils d’assistance.",
+      "origin": "fiction 2046"
+    },
+    {
+      "term": "futur-brouillon",
+      "meaning": "Futur envisagé et encore incertain.",
+      "origin": "fiction 2046"
+    },
+    {
+      "term": "hypo-mode",
+      "meaning": "On parle d’une hypothèse, pas d’une certitude.",
+      "origin": "fiction 2046"
+    },
+    {
+      "term": "humain-pilote",
+      "forms": [
+        "humains-pilotes"
+      ],
+      "meaning": "La personne garde la responsabilité de la décision.",
+      "origin": "fiction 2046"
+    },
+    {
+      "term": "co-équipe",
+      "forms": [
+        "co-équipes"
+      ],
+      "meaning": "Équipe qui coopère.",
+      "origin": "fiction 2046"
+    },
+    {
+      "term": "mémo-vivant",
+      "forms": [
+        "mémos-vivants"
+      ],
+      "meaning": "Archive rendue compréhensible et racontée.",
+      "origin": "fiction 2046"
+    }
+  ],
+  "examples": [
+    {
+      "original": "Dans notre futur imaginé, en 2046, les équipes pourraient travailler avec une IA. Les humains garderaient les décisions.",
+      "future": "2046, futur-brouillon : les squads pourraient passer en co-taf avec l’IA. Mais la décision ? Toujours aux humains. Tech en copilote, humain-pilote au volant — hypo-mode, pas promesse gravée."
+    },
+    {
+      "original": "En 2022, le National Ignition Facility a atteint un gain énergétique au niveau de la cible. Ce n’était pas une centrale électrique.",
+      "future": "2022 : le National Ignition Facility claque un cap expérimental. Gain d’énergie à la cible : validé. Une centrale électrique ? Nope, on n’y est pas. Faut pister la nuance : exploit de labo, pas prise murale."
+    },
+    {
+      "original": "Les équipes peuvent réparer les objets dans un atelier. Le document ne donne pas le prix du service.",
+      "future": "Les squads, direction l’atelier : les objets peuvent repartir en répar’loop. Côté tarif, zéro info dans le doc — on va pas inventer l’addition. Voilà le deal : réparer, oui ; prix mystère, on le dit."
+    }
+  ]
+}

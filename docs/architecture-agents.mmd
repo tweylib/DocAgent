@@ -1,0 +1,23 @@
+flowchart TB
+    subgraph MUSEUM["Guide du musée · /api/museum/chat"]
+        direction TB
+        CHOICE{"Source choisie<br/>par le visiteur"} -->|Archives| ARCH["Archiviste<br/>RAG et période"]
+        CHOICE -->|Web| EXPLORER["Éclaireur<br/>Tavily et dates"]
+        ARCH --> CONS["Conservateur<br/>Synthèse par le LLM"]
+        EXPLORER --> CONS
+        CONS --> VERIFY["Contrôle déterministe<br/>Citations localisées"]
+        VERIFY -->|Citations valides| PAIR["Réponse claire<br/>et variante 2046"]
+    end
+    subgraph GENERIC["Chat générique · /api/chat"]
+        direction TB
+        ROUTER{"Routeur<br/>Explicite ou automatique"} --> DIRECT["Agent LLM direct"]
+        ROUTER --> GRAG["Agent RAG générique"]
+        ROUTER --> GWEB["Agent Web générique"]
+        DIRECT --> RESULT["Réponse<br/>et variante 2046"]
+        GRAG --> RESULT
+        GWEB --> RESULT
+    end
+    classDef agent fill:#FFF3E0,stroke:#B45309,color:#1B1B1A
+    classDef control fill:#F7F6F2,stroke:#55554F,color:#1B1B1A
+    class ARCH,EXPLORER,CONS,DIRECT,GRAG,GWEB agent
+    class CHOICE,VERIFY,ROUTER control

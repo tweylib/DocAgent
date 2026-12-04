@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "title": "Musée des réussites — futurs imaginés",
+  "notice": "FICTION DE TEST. Tous les événements de ce fichier sont inventés. Ils ne sont ni des faits, ni des prédictions, ni des annonces officielles. Remplacer ce fichier par la future base validée de l’équipe.",
+  "entries": [
+    {
+      "id": "nuit-2046",
+      "year": 2046,
+      "title": "La Nuit des possibles",
+      "theme": "Créativité collective",
+      "summary": "La Nuit continue : les prototypes deviennent des projets de quartier.",
+      "content": "Dans cet univers fictif, la Nuit de l’Info existe toujours en 2046. Elle conserve une nuit annuelle de création et relie des équipes locales à distance. Une association de bibliothèques et de fablabs accompagne ensuite certains prototypes pendant six mois. Les habitants peuvent participer sans savoir programmer, grâce à des ateliers accessibles et à des binômes. La technologie ne remplace pas les équipes : leurs décisions restent humaines. Cette organisation imaginée n’est ni une annonce officielle ni une prédiction sur la véritable Nuit de l’Info.",
+      "question": "La Nuit de l’Info a-t-elle disparu en 2046 ?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Oui, les humains ne créent plus rien."
+        },
+        {
+          "id": "b",
+          "text": "Non, elle continue et accompagne certains projets après la nuit."
+        },
+        {
+          "id": "c",
+          "text": "Elle est devenue exclusivement une compétition entre IA."
+        }
+      ],
+      "answer": "b",
+      "hint": "Dans ce musée, les inventions importantes commencent souvent par des rencontres.",
+      "explanation": "Dans notre fiction, la nuit annuelle existe toujours ; certains projets sont accompagnés pendant six mois. C’est une règle du récit, pas un fait futur vérifié.",
+      "sample_memory": "En 2046, la Nuit de l’Info a disparu. Les habitant ne participe plus aux projets. Une intelligence artificielle décide toute seule des inventions à réaliser.",
+      "kind": "fiction",
+      "author": "Scénario temporaire DocAgent — inventé pour les tests",
+      "domain": "societe"
+    },
+    {
+      "id": "reparation-2028",
+      "year": 2028,
+      "title": "L’Atelier des secondes vies",
+      "theme": "Économie circulaire",
+      "summary": "Réparer devient une aventure de quartier, avec des plans ouverts et des pièces partagées.",
+      "content": "Dans notre fiction, l’Atelier des secondes vies ouvre en 2028. Une couturière, un électronicien et une médiathèque mettent en commun leurs outils. Les habitants réparent de petits objets et publient des plans compréhensibles. Les appareils réparés restent la propriété de leurs propriétaires. Une réserve de pièces partagées évite certains achats, mais elle ne peut pas réparer tous les objets : les interventions dangereuses restent confiées à des professionnels. Le premier succès vient d’un aspirateur réparé collectivement, et non d’une machine magique. Cette histoire est inventée pour le musée.",
+      "question": "Quel est le véritable moteur de cet atelier ?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Une machine qui répare absolument tout."
+        },
+        {
+          "id": "b",
+          "text": "Le remplacement obligatoire de tous les objets."
+        },
+        {
+          "id": "c",
+          "text": "Des habitants qui partagent des outils et des savoir-faire."
+        }
+      ],
+      "answer": "c",
+      "hint": "Une couturière et un électronicien ont chacun quelque chose à apporter.",
+      "explanation": "Le progrès imaginé est une organisation collective : outils, pièces et savoir-faire partagés, avec des limites de sécurité.",
+      "sample_memory": "L’Atelier des secondes vies ouvre en 2035. Sa machine magique répare absolument tous les objets. Les habitant partagent leur outils.",
+      "kind": "fiction",
+      "author": "Scénario temporaire DocAgent — inventé pour les tests",
+      "domain": "tech"
+    },
+    {
+      "id": "ombre-2031",
+      "year": 2031,
+      "title": "Les Haltes de fraîcheur",
+      "theme": "Villes habitables",
+      "summary": "Des trajets ombragés rendent la ville plus accueillante pour tous.",
+      "content": "Dans cette fiction située en 2031, des habitants transforment progressivement des parkings en haltes de fraîcheur. Des arbres adaptés au lieu, des sols perméables, des bancs et des réserves d’eau de pluie rendent certains trajets plus agréables. Une carte accessible indique les itinéraires ombragés et les lieux de repos. Les premiers aménagements échouent lorsque des arbres sont plantés sans entretien ; le projet prévoit alors un budget de suivi. Il ne supprime ni les vagues de chaleur ni les inégalités, mais améliore des espaces choisis avec les riverains. Cette réalisation est une invention narrative.",
+      "question": "Quelle leçon les premières haltes ont-elles enseignée ?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Planter suffit : aucun entretien n’est nécessaire."
+        },
+        {
+          "id": "b",
+          "text": "L’entretien et les choix des habitants comptent autant que l’installation."
+        },
+        {
+          "id": "c",
+          "text": "Une carte numérique fait disparaître toutes les vagues de chaleur."
+        }
+      ],
+      "answer": "b",
+      "hint": "Le premier été a révélé ce qu’un simple chantier ne résout pas.",
+      "explanation": "Le récit insiste sur le suivi, l’entretien et la participation, sans prétendre résoudre toute la chaleur urbaine.",
+      "sample_memory": "En 2031 les Haltes de fraîcheur suppriment toutes les vagues de chaleur. Il n’y a aucun entretien à prévoir. Les banc sont accessible à tous.",
+      "kind": "fiction",
+      "author": "Scénario temporaire DocAgent — inventé pour les tests",
+      "domain": "transport"
+    },
+    {
+      "id": "littoral-2034",
+      "year": 2034,
+      "title": "Le Littoral qui écoute",
+      "theme": "Écosystèmes",
+      "summary": "Pêcheurs, élèves et scientifiques apprennent à suivre une côte fragile.",
+      "content": "Dans notre récit fictif, le Littoral qui écoute commence en 2034. Des pêcheurs, des élèves et des scientifiques observent ensemble une zone côtière. Des capteurs simples complètent des observations de terrain ; leurs données sont publiées avec leurs limites et leurs dates. Une panne de capteur avait d’abord fait croire à une amélioration de l’eau : les équipes apprennent à croiser leurs mesures au lieu de faire confiance à un tableau de bord unique. Le projet aide à décider où restaurer des habitats côtiers, sans promettre de reconstituer instantanément un écosystème. Tous ces événements sont inventés.",
+      "question": "Pourquoi les équipes croisent-elles plusieurs observations ?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Un capteur peut tomber en panne et produire une impression trompeuse."
+        },
+        {
+          "id": "b",
+          "text": "Les chiffres sont toujours faux."
+        },
+        {
+          "id": "c",
+          "text": "Un graphique suffit pour restaurer instantanément la mer."
+        }
+      ],
+      "answer": "a",
+      "hint": "Une amélioration spectaculaire n’était peut-être qu’un problème de mesure.",
+      "explanation": "Dans cette histoire, la panne d’un capteur rappelle l’intérêt des observations humaines et de plusieurs sources.",
+      "sample_memory": "Le Littoral qui écoute débute en 2034. Un seul capteur suffit toujours pour connaître la vérité. Les donnée sont publiée sans date.",
+      "kind": "fiction",
+      "author": "Scénario temporaire DocAgent — inventé pour les tests",
+      "domain": "societe"
+    },
+    {
+      "id": "paillasse-2037",
+      "year": 2037,
+      "title": "La Paillasse ouverte",
+      "theme": "Accessibilité",
+      "summary": "Les personnes concernées participent à la conception des objets qui les accompagnent.",
+      "content": "Cette histoire inventée se déroule en 2037. La Paillasse ouverte réunit des personnes en situation de handicap, des artisans et des designers pour adapter des objets du quotidien. Les prototypes sont essayés par leurs futurs utilisateurs et modifiés selon leurs retours. Les plans sont documentés en langage clair et en plusieurs formats. Les objets ne sont pas présentés comme des traitements médicaux ; les besoins de soin restent du ressort des professionnels compétents. Une poignée de cuisine adaptée, peu spectaculaire mais utile à une habitante, devient la première pièce exposée du projet. Il s’agit d’un futur imaginé.",
+      "question": "Qui décide si un prototype est réellement utile ?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Uniquement la personne qui a écrit le logiciel."
+        },
+        {
+          "id": "b",
+          "text": "Un classement de popularité."
+        },
+        {
+          "id": "c",
+          "text": "Les utilisateurs concernés, avec l’équipe qui le conçoit."
+        }
+      ],
+      "answer": "c",
+      "hint": "Le premier objet exposé n’était pas celui qui impressionnait le plus les designers.",
+      "explanation": "Le récit place les usages et les retours des personnes concernées au centre de la conception.",
+      "sample_memory": "En 2037, la Paillasse ouverte fabrique des traitements médicaux universels. Les utilisateur ne sont jamais consulté.",
+      "kind": "fiction",
+      "author": "Scénario temporaire DocAgent — inventé pour les tests",
+      "domain": "sante"
+    },
+    {
+      "id": "bibliotheque-2040",
+      "year": 2040,
+      "title": "La Bibliothèque des gestes",
+      "theme": "Transmission",
+      "summary": "Des savoir-faire se transmettent sans imposer d’écran ni d’abonnement.",
+      "content": "Dans la fiction du musée, la Bibliothèque des gestes naît en 2040. Elle conserve des démonstrations de gestes utiles : coudre, entretenir un vélo, reconnaître un outil ou raconter une histoire. Les contributeurs autorisent chaque publication ; ils peuvent retirer leur participation. Des ateliers en présence, des fiches imprimées et des supports audio permettent un accès sans smartphone. Les enregistrements ne remplacent pas les rencontres : ils les préparent et les prolongent. Le projet reconnaît les auteurs au lieu de prétendre que ces savoirs viennent d’une intelligence artificielle. Ce futur est entièrement imaginé.",
+      "question": "Faut-il posséder un smartphone pour apprendre dans cette bibliothèque ?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Oui, toutes les activités sont payantes et numériques."
+        },
+        {
+          "id": "b",
+          "text": "Non, il existe aussi des ateliers, des fiches et de l’audio."
+        },
+        {
+          "id": "c",
+          "text": "Seuls les robots peuvent y contribuer."
+        }
+      ],
+      "answer": "b",
+      "hint": "Un geste se transmet aussi autour d’une table.",
+      "explanation": "L’accès sans smartphone fait partie des règles de cette bibliothèque fictive : rencontres, papier et audio restent possibles.",
+      "sample_memory": "La Bibliothèque des gestes naît en 2040. Un smartphone est obligatoire pour participer. Les auteur n’ont aucun droit sur leur enregistrement.",
+      "kind": "fiction",
+      "author": "Scénario temporaire DocAgent — inventé pour les tests",
+      "domain": "societe"
+    },
+    {
+      "id": "serres-2042",
+      "year": 2042,
+      "title": "Les Serres à mémoire d’eau",
+      "theme": "Ressources partagées",
+      "summary": "Une communauté apprend à partager l’eau et à expliquer ses arbitrages.",
+      "content": "Dans cette fiction de 2042, les Serres à mémoire d’eau mutualisent des réserves d’eau de pluie et des cultures adaptées au climat local. Des relevés manuels et des capteurs aident à comprendre les consommations. L’eau n’est pas créée à partir de rien ; une sécheresse prolongée impose de réduire certaines cultures. Les habitants publient leurs règles de partage et décident ensemble des priorités. Des ateliers expliquent pourquoi un rendement ne doit pas être comparé sans tenir compte de la saison et des ressources disponibles. Cette serre est une invention de test, pas une technologie annoncée.",
+      "question": "Que fait la communauté lorsqu’une sécheresse dure ?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Elle ajuste les cultures et discute des priorités de partage."
+        },
+        {
+          "id": "b",
+          "text": "Elle produit de l’eau infinie sans ressources."
+        },
+        {
+          "id": "c",
+          "text": "Elle cache toutes les mesures aux habitants."
+        }
+      ],
+      "answer": "a",
+      "hint": "La réussite repose aussi sur des limites reconnues et des décisions expliquées.",
+      "explanation": "Les serres fictives gèrent une ressource limitée. La coopération et les arbitrages font partie de l’innovation.",
+      "sample_memory": "Les Serres à mémoire d’eau ouvrent en 2042. Elles créent de l’eau infinie et n’ont jamais besoin de choisir des priorités. Les habitant reste informé.",
+      "kind": "fiction",
+      "author": "Scénario temporaire DocAgent — inventé pour les tests",
+      "domain": "energie"
+    },
+    {
+      "id": "temps-2044",
+      "year": 2044,
+      "title": "Le Pacte des temps utiles",
+      "theme": "Solidarité",
+      "summary": "L’entraide compte aussi lorsqu’elle ne produit ni application ni objet.",
+      "content": "Dans notre futur inventé de 2044, le Pacte des temps utiles permet à des habitants de proposer volontairement du temps d’entraide. Une permanence physique et un carnet papier complètent le service en ligne. Accompagner quelqu’un à une activité, transmettre une compétence ou participer à un atelier peut être proposé. Le dispositif ne remplace ni les emplois ni les services publics ; les participants définissent des limites et peuvent refuser une demande. Après une période où les personnes les plus disponibles étaient trop sollicitées, des médiateurs aident à rééquilibrer les échanges. Cette histoire est fictive.",
+      "question": "Pourquoi le pacte prévoit-il le droit de refuser ?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Pour supprimer les services publics."
+        },
+        {
+          "id": "b",
+          "text": "Parce que seules les heures en ligne ont de la valeur."
+        },
+        {
+          "id": "c",
+          "text": "Pour que l’entraide reste volontaire et ne repose pas toujours sur les mêmes personnes."
+        }
+      ],
+      "answer": "c",
+      "hint": "Les premiers volontaires avaient fini par être débordés.",
+      "explanation": "Le droit de refuser protège le caractère volontaire de l’entraide dans ce récit, sans remplacer les emplois ou les services publics.",
+      "sample_memory": "En 2044, le Pacte des temps utiles oblige chacun à accepter toutes les demandes. Il remplace tous les services publics. Les participant est disponible sans limite.",
+      "kind": "fiction",
+      "author": "Scénario temporaire DocAgent — inventé pour les tests",
+      "domain": "societe"
+    }
+  ]
+}

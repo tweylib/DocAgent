@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocAgent — Chaque modification est justifiée</title>
+<link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/charter.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="brand-icon">D<span>·</span></span>DocAgent</a>
+  <div class="sidebar-caption">OPEN SPACE · DOCAGENT</div>
+  <a class="nav" href="/"><span>←</span> Retour au musée</a>
+  <button class="nav active" id="new-document"><span>▤</span> Révision documentaire</button>
+  <a class="nav" href="/docs" target="_blank" rel="noreferrer"><span>↗</span> Documentation API</a>
+  <div class="sidebar-bottom"><span class="dot"></span> Votre décision, toujours.<p>Les suggestions sont proposées.<br>Vous gardez la main sur le texte.</p><small>VERSION 0.5 · NUIT DE L’INFO</small></div>
+</aside>
+<main>
+<header><span>ESPACE DE TRAVAIL <span class="header-divider">/</span> <strong>Révision</strong></span><span class="mode" id="mode">Connexion…</span></header>
+<section class="intro"><div class="eyebrow">DU TEXTE À LA CONFIANCE</div><h1>Chaque modification<br>est <em>justifiée.</em></h1><p>Un regard attentif sur vos documents. Des corrections précises,<br class="desktop"> des passages à l’appui, et le dernier mot pour vous.</p></section>
+<div class="steps" aria-label="Étapes"><span class="step active" id="step1"><b>01</b> Déposer</span><span class="step-line"></span><span class="step" id="step2"><b>02</b> Examiner</span><span class="step-line"></span><span class="step" id="step3"><b>03</b> Exporter</span></div>
+<div class="alert hidden" id="alert" role="alert"></div>
+<section id="compose" class="workspace">
+  <div class="panel editor-panel">
+    <div class="panel-head"><div><span class="mini-label">LE POINT DE DÉPART</span><h2>Votre document</h2></div><button class="button subtle" id="sample">Essayer un exemple ↗</button></div>
+    <div class="editor-body">
+      <label for="title">Titre du document</label><input id="title" maxlength="200" placeholder="Ex. Compte rendu de réunion">
+      <label for="text">Contenu à examiner <span id="counter">0 / 30 000</span></label>
+      <textarea id="text" maxlength="30000" placeholder="Collez votre texte ici, ou importez un document…"></textarea>
+      <div class="import-row"><label class="button subtle file-label" for="file">↑ Importer un fichier</label><input type="file" id="file" accept=".txt,.md,.pdf" hidden><small>TXT, MD, PDF texte · 5 Mo max.</small></div>
+      <label for="instruction">Votre consigne</label><textarea class="instruction" id="instruction" maxlength="2000">Corrige le français et relève les incohérences sans inventer de faits.</textarea>
+      <details><summary>Ajouter une référence pour la comparaison</summary><p class="muted">Facultatif : un texte source dont les passages pourront étayer les suggestions.</p><label for="reference-title">Nom de la référence</label><input id="reference-title" maxlength="200" placeholder="Ex. Notes de réunion"><label for="reference">Texte de référence</label><textarea class="reference" id="reference" maxlength="15000" placeholder="Collez le document de référence…"></textarea></details>
+    </div>
+    <div class="panel-foot"><span id="storage-note">Analyses conservées localement sur ce serveur.</span><button class="button primary" id="analyze">Examiner le document <span>→</span></button></div>
+  </div>
+  <aside class="guide"><div class="guide-icon">✳</div><h2>Un document plus clair.<br>Un sens préservé.</h2><p>Chaque intervention explique le problème et montre les passages concernés.</p><div class="guide-item"><span>01</span><div><h3>Améliorer le français</h3><p>Orthographe, accords et formulations.</p></div></div><div class="guide-item"><span>02</span><div><h3>Lever les ambiguïtés</h3><p>Repérer les contradictions et poser les bonnes questions.</p></div></div><div class="guide-item"><span>03</span><div><h3>Décider en contexte</h3><p>Relire, accepter ou écarter chaque proposition.</p></div></div><div class="guide-note"><strong>Une citation n’est pas une certification.</strong><p>DocAgent vérifie où se trouvent les passages cités. La justesse des faits reste à examiner.</p></div></aside>
+</section>
+<section id="review" class="hidden">
+  <div id="museum-context" class="alert hidden"></div>
+  <div class="review-heading"><div><span class="mini-label">RELECTURE EN COURS</span><h2 id="review-title"></h2></div><button class="button subtle" id="edit-source">← Nouveau document</button></div>
+  <div id="trace" class="trace"></div>
+  <div class="review-grid">
+    <div class="panel document-panel"><div class="panel-head"><div class="tabs"><button class="tab active" id="tab-original">Original</button><button class="tab" id="tab-current">Version approuvée</button></div><span class="pill" id="revision"></span></div><div id="document" class="document"></div><div class="panel-foot"><span id="approved-count"></span><div class="export-buttons"><a class="button subtle" id="export-txt">↓ Texte</a><a class="button subtle" id="export-json">↓ Dossier JSON</a></div></div></div>
+    <div class="issues-column"><div class="issues-heading"><h3>Points à examiner <span id="issue-count"></span></h3><select id="filter" aria-label="Filtrer les interventions"><option value="all">Tous les points</option><option value="pending">À examiner</option><option value="accepted">Acceptés</option><option value="rejected">Écartés</option></select></div><p class="muted">Les passages surlignés renvoient au texte original.</p><div id="issues"></div></div>
+  </div>
+  <details class="panel summary-panel"><summary>Synthèse du document original</summary><ul id="summary"></ul><p class="muted">Cette synthèse précède vos décisions. Elle n’est pas recalculée après les corrections.</p></details>
+<section class="panel future-document-panel"><div class="panel-head"><div><span class="mini-label">UNE MÊME HISTOIRE, DEUX REGISTRES</span><h2>Votre texte en parler 2046</h2></div><button class="button primary" id="generate-future">Créer la version 2046</button></div><div class="future-document-body"><p class="muted">Une réécriture fictive de votre version approuvée. Elle ne remplace pas le texte original et conserve ses faits et ses incertitudes. Limitée à 5 000 caractères.</p><p id="future-document-error" class="alert hidden" role="alert"></p><div class="answer-pair"><section class="standard-answer"><h3>Français clair</h3><div id="future-standard-text" class="future-document-text"></div></section><section class="future-answer"><h3>Parler 2046 <span>mutation maximale · fiction</span></h3><div id="future-document-text" class="future-document-text">Générez la version 2046 après votre relecture.</div><dl id="future-document-glossary" class="future-glossary"></dl><p id="future-document-notice" class="language-notice"></p></section></div><button id="export-future" class="button subtle hidden">Télécharger les deux versions</button></div></section></section>
+<footer><span>DOCAGENT</span><span>Clarté dans le texte. Transparence dans les changements.</span></footer>
+</main>
+</body></html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Space — DocAgent · Musée de l’Humanité</title>
+<link rel="stylesheet" href="/static/museum.css"><link rel="stylesheet" href="/static/roles.css"><link rel="stylesheet" href="/static/charter.css"><link rel="stylesheet" href="/static/archive-cylinder.css"><link rel="stylesheet" href="/static/conservateur.css"><script src="/static/archive-cylinder.js" defer></script><script src="/static/museum.js" defer></script><script src="/static/roles.js" defer></script></head>
+<body>
+<header class="topbar"><a class="logo" href="/"><span class="logo-mark">M<span>✳</span></span><span>Musée de l’Humanité<small>OPEN SPACE · 2006—2046</small></span></a><nav aria-label="Navigation principale"><a href="#assistant">Le Conservateur</a><a href="#explorer">La collection</a><a href="#roles">Mon métier demain</a><a class="expert-link" href="/review">Atelier documentaire ↗</a></nav><span class="challenge-badge">ch2 · DocAgent</span><button class="theme-toggle" id="theme-toggle" type="button">Mode sombre</button><span class="connection" id="connection">Connexion…</span></header>
+<main>
+
+<section id="assistant" class="assistant-section">
+  <div class="assistant-heading">
+    <div class="avatar" aria-hidden="true">C</div>
+    <div class="assistant-heading-copy"><h1>Le Conservateur</h1><p>Questionnez hier. Imaginez demain.</p></div>
+    <span class="assistant-registers">Français clair <span aria-hidden="true">/</span> Parler 2046</span>
+  </div>
+  <aside class="assistant-intro">
+    <details id="period-options" class="period-options" open>
+      <summary>Votre période <span id="period-caption">2006–2046</span></summary>
+      <div class="period-options-body">
+        <form id="period-form" class="period-form">
+          <div><label for="period-start">Du</label><input id="period-start" type="number" min="2006" max="2046" step="1" value="2006" required></div>
+          <div><label for="period-end">Au</label><input id="period-end" type="number" min="2006" max="2046" step="1" value="2046" required></div>
+          <button class="button period-button" id="apply-period" type="submit">Appliquer</button>
+        </form>
+        <div class="timeline"><label for="year">Votre escale <output id="year-value" for="year">2046</output></label><input id="year" type="range" min="2006" max="2046" value="2046"><span id="anchor-2026" class="anchor-2026" aria-label="Repère du présent : 2026">2026</span><div class="range-labels"><span id="range-start">2006</span><span id="range-middle">2026</span><span>2046</span></div></div>
+        <div class="timeline-legend"><span class="legend-real">Réel</span><span class="legend-fiction">Imaginé</span></div>
+        <p id="period-error" class="chat-error hidden" role="alert"></p>
+      </div>
+    </details>
+    <p id="period-status" class="sr-only" aria-live="polite">Période explorée : 2006–2046 · bornes incluses</p>
+  </aside>
+  <article class="guide-panel" aria-label="Conversation avec le Conservateur">
+    <div class="guide-toolbar">
+      <div class="guide-controls"><label class="sr-only" for="chat-route">Où chercher ?</label><select id="chat-route"><option value="archives">Archives du musée · RAG</option><option value="web">Contexte réel · recherche web</option></select></div>
+      <div class="chat-context-row"><span id="chat-context">Toute la collection · 2006–2046</span><button class="text-button hidden" id="clear-chat-context">Toute la période</button></div>
+    </div>
+    <div id="messages" class="messages" aria-live="polite"><p class="chat-welcome">Une invention, un métier, un futur possible… On en parle ?</p></div>
+    <div class="chat-suggestions"><button data-prompt="Quelles sont les différences entre la fusion expérimentale de 2022 et la fusion commerciale possible vers 2046 ?">La fusion en 2046 ?</button><button data-prompt="Comment le travail pourrait-il changer entre 2026 et 2046 selon les archives ?">Les métiers de demain ?</button></div>
+    <form id="chat-form"><label class="sr-only" for="chat-input">Votre question au Conservateur</label><textarea id="chat-input" maxlength="2000" rows="2" placeholder="Posez votre question…"></textarea><button class="button dark" id="chat-send" type="submit">Envoyer ↗</button></form>
+    <details class="guide-provenance"><summary>Sources et parcours de la réponse</summary><p class="route-help" id="route-help">Le guide consulte les repères historiques et les futurs possibles du document Open Space.</p><div id="agent-trace" class="agent-trace" aria-live="polite">Archiviste → Conservateur → Vérification des citations</div></details>
+    <p id="chat-error" role="alert" class="chat-error hidden"></p>
+  </article>
+</section>
+<div class="fiction-notice"><span class="notice-icon">◇</span><div><strong>Des repères historiques, des futurs possibles.</strong><p id="archive-notice">Le document de l’équipe distingue les réalisations de 2006–2026 et les projections après 2026. Les repères historiques restent à vérifier, les horizons futurs ne sont pas garantis.</p></div><span class="notice-tag">CORPUS OPEN SPACE</span></div>
+<div id="global-error" role="alert" class="error hidden"></div>
+<div id="museum-tour" class="era-tour" data-era="future"><div class="era-banner"><span id="era-label">Archives et futurs possibles</span><span id="era-context">Période de visite · 2046</span></div>
+<section id="explorer" class="collection-section"><div class="section-top"><div><div class="eyebrow">02 / LES ARCHIVES</div><h2>Des exploits.<br>Des futurs <em>à imaginer.</em></h2></div></div><p class="section-description">Faites tourner les années, puis ouvrez un exploit. Les repères historiques et les futurs possibles restent distincts.</p>
+<div id="archive-cylinder" class="archive-cylinder hidden">
+  <div class="archive-cylinder-top"><span>2006 — 2046<br>LE CYLINDRE DU TEMPS</span><span id="archive-position" role="status" aria-live="polite"></span></div>
+  <div class="archive-viewport" tabindex="0" role="region" aria-roledescription="carrousel chronologique" aria-label="Années des archives" aria-describedby="archive-cylinder-help"><div class="archive-drum"></div></div>
+  <div class="archive-cylinder-controls">
+    <button id="archive-previous" class="archive-turn" type="button" aria-label="Année précédente">←</button>
+    <div class="archive-scrubber"><label class="sr-only" for="archive-year">Choisir une année dans les archives</label><input id="archive-year" type="range" min="2006" max="2046" step="1" value="2026"><div class="archive-range"><span id="archive-range-start">2006</span><span>Glissez pour voyager</span><span id="archive-range-end">2046</span></div></div>
+    <button id="archive-next" class="archive-turn" type="button" aria-label="Année suivante">→</button>
+  </div>
+  <p id="archive-cylinder-help" class="archive-cylinder-help">Glissez le cylindre de côté, touchez une année ou utilisez les flèches du clavier.</p>
+  <div class="archive-year-heading"><h3 id="archive-selected-year"></h3><p id="archive-year-count"></p></div>
+  <p id="archive-context-notice" class="field-help hidden"></p>
+  <div id="exhibits" class="year-archive-list"></div>
+  <p id="archive-year-empty" class="empty hidden">Aucune archive ne couvre cette année. Faites tourner le cylindre pour poursuivre votre visite.</p>
+</div><div id="empty-era" class="empty hidden">Aucune archive dans cette période. Choisissez d’autres bornes entre 2006 et 2046.</div></section>
+<section id="visit" class="visit-section hidden">
+<div class="section-top"><div><div class="eyebrow">03 / LA RENCONTRE</div><h2 id="exhibit-title"></h2></div><span class="type-tag" id="exhibit-kind">FUTUR IMAGINÉ</span></div>
+<div class="visit-grid"><article class="exhibit-detail"><div class="exhibit-detail-top"><span id="exhibit-year" class="big-year"></span><span id="exhibit-theme"></span></div><p id="exhibit-summary" class="exhibit-summary"></p><p id="exhibit-provenance" class="field-help"></p><p id="editorial-note" class="alert hidden"></p><div class="quiz" id="exhibit-quiz"><div class="eyebrow">AVANT D’OUVRIR L’ARCHIVE…</div><h3 id="quiz-question"></h3><div id="quiz-choices"></div><button class="text-button" id="hint-button">Un petit indice ?</button><p id="quiz-hint" class="hint hidden"></p><div id="quiz-result" class="quiz-result hidden" aria-live="polite"></div><small>Question préparée à partir de cette archive. Les échanges avec le Conservateur utilisent votre modèle IA.</small></div><a class="text-button ask-exhibit" href="#assistant">Parler de cette pièce au Conservateur ↑</a><details class="archive-details"><summary>Ouvrir le fragment d’archive</summary><div id="archive-text" class="source-text"></div></details></article>
+</div>
+</section>
+<section id="memory-section" class="memory-section hidden"><div class="memory-intro"><div class="eyebrow">04 / LA MÉMOIRE</div><h2>Ce souvenir mérite<br>une place au <em>musée.</em></h2><p>Racontez ce que vous avez découvert. Le Conservateur vous aide à clarifier le texte et à repérer ce qui manque. Chaque changement attend votre accord.</p><div class="memory-note"><span>✳</span> Vos inventions vous appartiennent. Un autre futur reste possible.</div></div><div class="memory-editor"><div class="memory-heading"><label for="memory">Mon souvenir de voyage</label><button class="text-button" id="damaged-memory">Essayer un souvenir brouillé ↗</button></div><textarea id="memory" maxlength="12000" rows="7" placeholder="Je me souviens qu’en 2046…"></textarea><label for="perspective">Quelle histoire souhaitez-vous raconter ?</label><select id="perspective"><option value="museum">Suivre les archives du musée</option><option value="alternative">Imaginer mon propre futur</option></select><p class="field-help" id="perspective-help">Les différences avec l’archive seront proposées comme des questions, pas corrigées automatiquement.</p><label for="memory-instruction">Un souhait pour la relecture ?</label><input id="memory-instruction" maxlength="800" placeholder="Ex. Un texte simple et chaleureux pour une exposition."><details><summary>Apporter une archive personnelle · TXT, MD ou PDF texte</summary><p class="field-help">Le texte importé devient votre brouillon. Il ne remplace pas les archives du musée.</p><input type="file" id="memory-file" accept=".txt,.md,.pdf"></details><button class="button dark restore" id="restore">Restaurer mon souvenir <span>→</span></button><p id="memory-error" role="alert" class="chat-error hidden"></p><small>Votre texte sera transmis au fournisseur IA configuré. Votre original est conservé.</small></div></section>
+</div>
+<section id="roles" class="roles-section">
+  <div class="section-top"><div><div class="eyebrow">05 / LES MÉTIERS DE DEMAIN</div><h2>Votre métier change.<br>Vos compétences <em>voyagent.</em></h2></div><span class="type-tag">PROJECTION EXPLORATOIRE</span></div>
+  <p class="section-description">À quoi pourrait ressembler votre rôle en 2035 ou 2046 ? Décrivez votre activité ou importez un CV, confirmez le profil, puis explorez les tâches et compétences de demain.</p>
+  <div class="roles-grid">
+    <article class="role-input-panel">
+      <div class="role-step">01 · Apporter votre expérience</div>
+      <label for="cv-file">CV facultatif · PDF texte, TXT ou Markdown</label><input type="file" id="cv-file" accept=".pdf,.txt,.md">
+      <label for="cv-text">Texte du CV ou présentation professionnelle</label><textarea id="cv-text" maxlength="18000" rows="5" placeholder="Collez votre CV ou quelques lignes sur votre métier et vos compétences. Vous pouvez aussi remplir le profil directement ci-dessous."></textarea>
+      <p class="field-help">Avant l’envoi, retirez les informations que vous ne souhaitez pas partager. Les e-mails et numéros de téléphone sont masqués automatiquement. Le CV n’est pas enregistré.</p>
+      <label class="role-consent"><input type="checkbox" id="cv-consent">J’accepte l’envoi de ce texte au fournisseur IA configuré pour en extraire un profil professionnel.</label>
+      <button class="button role-secondary" id="extract-profile">Extraire les informations du CV ↗</button>
+      <p id="cv-error" class="chat-error hidden" role="alert"></p><p id="cv-status" class="field-help" aria-live="polite"></p>
+      <details id="cv-evidence" class="hidden"><summary>Voir les extraits utilisés pour le profil</summary><div id="cv-quotes"></div></details>
+      <div class="role-step">02 · Corriger et confirmer votre profil</div>
+      <label for="profile-role">Métier ou rôle</label><input id="profile-role" maxlength="150" placeholder="Ex. Ingénieur logiciel">
+      <label for="profile-skills">Compétences déclarées · une par ligne</label><textarea id="profile-skills" rows="3" placeholder="Python&#10;Tests automatisés&#10;Architecture logicielle"></textarea>
+      <label for="profile-interests">Intérêts professionnels · un par ligne</label><textarea id="profile-interests" rows="2" placeholder="Accessibilité&#10;Sécurité"></textarea>
+      <label for="profile-tasks">Vos activités actuelles</label><textarea id="profile-tasks" maxlength="1500" rows="2" placeholder="Ex. Concevoir des applications, relire le code et accompagner une équipe."></textarea>
+      <label for="profile-ai">Votre rapport aux outils d’IA</label><select id="profile-ai"><option value="undecided">Je me pose encore des questions</option><option value="curious">J’ai envie de les explorer</option><option value="selective">Je les utilise de façon sélective</option><option value="prefer_without">Je préfère travailler sans IA</option></select>
+      <label for="role-year">Année de la projection · 2027–2046</label><input type="number" id="role-year" min="2027" max="2046" value="2040">
+      <label class="role-consent"><input type="checkbox" id="profile-consent">J’ai relu ce profil et j’accepte son envoi au modèle pour explorer l’évolution du métier.</label>
+      <button class="button dark" id="project-role">Explorer mon métier demain <span>→</span></button>
+      <p id="role-error" class="chat-error hidden" role="alert"></p>
+    </article>
+    <article class="role-output-panel">
+      <div id="role-placeholder"><div class="role-placeholder-art">↗</div><h3>Un rôle qui évolue.<br>Des choix qui restent les vôtres.</h3><p>Le Conservateur décrira les tâches qui pourraient changer, les compétences humaines qui restent utiles et des pistes concrètes pour vous préparer.</p><p class="field-help">Il ne prédit ni votre chômage, ni un salaire, ni votre valeur professionnelle. Les inspirations du musée restent des fictions.</p></div>
+      <div id="role-result" class="hidden" aria-live="polite"></div>
+      <div id="role-exports" class="role-export-row hidden"><button class="button role-secondary" id="role-export-md">Télécharger la fiche Markdown ↓</button><button class="button role-secondary" id="role-export-json">JSON ↓</button></div>
+    </article>
+  </div>
+</section>
+</main><footer><a class="footer-brand" href="/">MUSÉE DE L’HUMANITÉ</a><p>Une fiction pour inspirer. Des sources pour comprendre.<br>Un atelier documentaire propulsé par DocAgent.</p><a href="/docs">Documentation API ↗</a></footer>
+</body></html>
