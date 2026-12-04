@@ -1,0 +1,28 @@
+# Hosting is free; Groq and Tavily retain their own quotas and billing.
+# Secret values are entered privately in Render, never committed here.
+services:
+  - type: web
+    name: docagent-demo
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: pip install -r requirements.txt -c requirements-lock.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/health
+    envVars:
+      - key: LLM_PROVIDER
+        value: groq
+      - key: LLM_MODEL
+        value: openai/gpt-oss-120b
+      - key: LLM_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: DOCAGENT_DATABASE
+        value: /tmp/docagent/docagent.sqlite3
+      - key: LANGSMITH_TRACING
+        value: "false"
+      - key: PYTHONUNBUFFERED
+        value: "1"

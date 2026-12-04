@@ -64,6 +64,14 @@ L’original reste immuable. **SQLite** conserve analyses et décisions avec ré
 
 Limites : **5 Mo**, PDF texte de **50 pages**, sans OCR ; **30 000 caractères** par analyse, **12 000** par souvenir, **18 000** pour l’extraction CV, **5 000** pour la réécriture 2046.
 
+## Démo en ligne
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tweylib/DocAgent)
+
+Déploiement préparé dans [render.yaml](render.yaml) : service Python **Free**, HTTPS, clés Groq/Tavily saisies uniquement dans Render. [Guide pas à pas et vérification](docs/DEPLOYMENT.md) · [CV fictif pour essayer](docs/profil-demo.md).
+
+Le plan gratuit se met en veille après 15 minutes ; SQLite est temporaire. Les quotas des API restent applicables. Le bouton crée votre instance : le lien public de la démo est attribué par Render après déploiement.
+
 ## Installation
 
 **Python 3.11+** (vérifié avec 3.13). Stack : FastAPI/Uvicorn, LangGraph, Pydantic, HTTPX, SQLite, pypdf ; frontend HTML/CSS/JavaScript sans framework.
