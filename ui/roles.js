@@ -67,6 +67,11 @@
     finally{setBusy(false);$('project-role').textContent='Explorer mon métier demain →';}
   });
   function render(){
+    if(result.kind==='role_fallback'){
+      $('role-placeholder').classList.add('hidden');$('role-result').classList.remove('hidden');$('role-exports').classList.add('hidden');
+      $('role-result').innerHTML='<div class="role-result-label">MODE SECOURS · MESSAGE GÉNÉRAL</div><h3>'+escape(result.role)+'</h3><p class="role-outlook">'+escape(result.content)+'</p><p class="role-notice">'+escape(result.notice)+'</p>';
+      return;
+    }
     const p=result.projection;
     $('role-placeholder').classList.add('hidden');$('role-result').classList.remove('hidden');$('role-exports').classList.remove('hidden');
     $('role-result').innerHTML='<div class="role-result-label">'+result.year+' · PROJECTION DU MÉTIER</div><h3>'+escape(p.title)+'</h3><h4 class="paired-heading">Français clair</h4><p class="role-outlook">'+escape(p.outlook)+'</p><section class="future-answer role-future"><h4>Parler 2046 <span>mutation maximale · fiction</span></h4><p class="role-outlook future-content">'+escape(result.future_content||'Version 2046 non générée. Le français clair reste disponible.')+'</p>'+(result.future_glossary?.length?'<dl class="future-glossary">'+result.future_glossary.map(t=>'<dt>'+escape(t.term)+(t.origin?' <small>'+escape(t.origin)+'</small>':'')+'</dt><dd>'+escape(t.meaning)+'</dd>').join('')+'</dl>':'')+'<p class="language-notice">'+escape((result.future_notice||'Variante linguistique fictive.')+(result.future_warning?' '+result.future_warning:''))+'</p></section>'+
@@ -87,7 +92,7 @@
       '\n\n## Hypothèses et limites\n\n'+p.assumptions.map(s=>'- '+clean(s)).join('\n')+'\n\n'+clean(p.uncertainty)+'\n\n'+clean(p.playful_note)+'\n';
   }
   function download(format){
-    if(!result)return;
+    if(!result||result.kind==='role_fallback')return;
     const content=format==='json'?JSON.stringify(result,null,2):markdown();
     const url=URL.createObjectURL(new Blob([content],{type:format==='json'?'application/json;charset=utf-8':'text/markdown;charset=utf-8'}));
     const link=document.createElement('a');link.href=url;link.download='mon-metier-'+result.year+'.'+format;link.click();

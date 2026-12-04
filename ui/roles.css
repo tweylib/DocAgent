@@ -16,6 +16,7 @@
 .role-result-label{font-size:10px;letter-spacing:1px;color:#6d825d}#role-result>h3{font:30px/1.3 Georgia,serif;margin:18px 0}
 .role-outlook{font-size:13px;line-height:1.95;white-space:pre-wrap}#role-result h4{font-size:13px;font-weight:600;border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
 #role-result ul{font-size:12px;line-height:1.9;padding-left:20px}#role-result li{margin-bottom:7px}
+#role-result>h3{overflow-wrap:anywhere}
 .role-actions section{padding:15px 17px;border:1px solid #dde4d2;border-radius:5px;margin:12px 0;background:#fafcf6}
 .role-actions h5{font-size:13px;margin:0 0 8px}.role-actions p{font-size:11px;line-height:1.9;margin:7px 0;color:#6a7960}
 .role-humour{font:italic 19px/1.7 Georgia,serif;color:#71815f;margin:25px 0}.role-notice{font-size:10px;line-height:1.8;padding:13px 15px;background:#eef1e6;border-radius:4px;color:#6b7b5b}

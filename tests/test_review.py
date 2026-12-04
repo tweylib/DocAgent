@@ -277,7 +277,7 @@ def test_review_escapes_content_in_browser_and_has_no_inline_script(client):
 def test_health_identifies_deployed_version_without_exposing_arbitrary_environment(client, monkeypatch, revision, expected):
     monkeypatch.setenv('RENDER_GIT_COMMIT', revision)
     health = client.get('/api/health').json()
-    assert health['version'] == client.app.version == '0.5.1'
+    assert health['version'] == client.app.version == '0.5.2'
     assert health['revision'] == expected
     assert 'private-not-a-revision' not in json.dumps(health)
 

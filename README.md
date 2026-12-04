@@ -56,6 +56,8 @@ CV **TXT/MD/PDF texte** ou profil manuel → consentement → extraction de mét
 
 E-mails et téléphones sont masqués avant extraction, sans anonymisation complète. CV, profils et projections ne sont pas enregistrés automatiquement ; le fournisseur reçoit les données consenties.
 
+Si la projection IA échoue, le **mode secours** affiche un message prédéfini sélectionné uniquement par le métier confirmé, sans appel IA supplémentaire. Il est signalé comme général, sans analyse du CV, source RAG, variante 2046 ni export de projection. Les autres informations du profil et l’année ne changent pas ce message. L’API renvoie alors `kind=role_fallback` avec `role`, `content` et `notice`.
+
 ## Relecture, données et limites
 
 L’atelier compare un document ou souvenir à des références : **accepter, écarter ou annuler** chaque proposition. Le mode « autre futur » préserve les inventions. Les passages ambigus, citations absentes et corrections modifiant des nombres sont rejetés ; une reprise complémentaire est possible.

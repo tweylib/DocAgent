@@ -15,11 +15,12 @@ from docagent.demo import SAMPLE
 from utils.document_loader import extract_text
 from docagent.museum import Museum, MuseumChatRequest, MemoryRequest, QuizAnswer, exhibit_card
 from docagent.roles import ExtractRequest, ProjectionRequest, extract_profile, project_role
+from docagent.role_fallback import role_fallback
 from docagent.future_language import LanguageRequest, RevisionRequest, render_future, paired_reply
 
 
 def create_app(llm=None, database=None, search_engine=None, corpus_path=None):
-    app = FastAPI(title='DocAgent', version='0.5.1', description='Open Space : archives nationales et parler 2046 radical.')
+    app = FastAPI(title='DocAgent', version='0.5.2', description='Open Space : archives nationales et parler 2046 radical.')
     model = llm or LLM()
     store = Store(database or config.DATABASE)
     analysis_graph = create_analysis_graph(model)
@@ -201,7 +202,10 @@ def create_app(llm=None, database=None, search_engine=None, corpus_path=None):
     def project(request: ProjectionRequest):
         try:
             with tracing_context(enabled=False):
-                result = project_role(model, museum, request)
+                try:
+                    result = project_role(model, museum, request)
+                except ProviderError:
+                    return role_fallback(request.profile.role)
                 return {**result, **render_future(model, result['projection']['outlook'])}
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from None
