@@ -1,4 +1,6 @@
 from datetime import datetime, timezone
+import os
+import re
 from fastapi import FastAPI, HTTPException, UploadFile, File, Request, Query
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -17,7 +19,7 @@ from docagent.future_language import LanguageRequest, RevisionRequest, render_fu
 
 
 def create_app(llm=None, database=None, search_engine=None, corpus_path=None):
-    app = FastAPI(title='DocAgent', version='0.5.0', description='Open Space : archives nationales et parler 2046 radical.')
+    app = FastAPI(title='DocAgent', version='0.5.1', description='Open Space : archives nationales et parler 2046 radical.')
     model = llm or LLM()
     store = Store(database or config.DATABASE)
     analysis_graph = create_analysis_graph(model)
@@ -42,9 +44,11 @@ def create_app(llm=None, database=None, search_engine=None, corpus_path=None):
 
     @app.get('/api/health')
     def health():
+        revision = os.getenv('RENDER_GIT_COMMIT', '')
         return {'status': 'ok', 'provider': model.provider, 'demo': model.provider == 'demo',
                 'model_configured': bool(config.LLM_MODEL and config.API_KEY),
-                'web_configured': bool(config.TAVILY_API_KEY), 'version': '0.5.0'}
+                'web_configured': bool(config.TAVILY_API_KEY), 'version': app.version,
+                'revision': revision if re.fullmatch(r'[0-9a-fA-F]{40}', revision) else None}
 
     @app.get('/api/sample')
     def sample():

@@ -49,7 +49,7 @@ class LLM:
     def __init__(self):
         self.provider = config.PROVIDER
 
-    def complete(self, messages, *, schema=None):
+    def complete(self, messages, *, schema=None, strict_schema=True):
         if self.provider == 'demo':
             raise ProviderError('La démo accepte uniquement le document exemple. Configurez une API dans .env pour vos documents et le chat.', 'demo_mode')
         if not config.API_KEY or not config.LLM_MODEL or not config.BASE_URL:
@@ -61,7 +61,7 @@ class LLM:
         if groq_oss:
             payload.update(reasoning_effort='low', include_reasoning=False)
         if schema:
-            if groq_oss:
+            if groq_oss and strict_schema:
                 payload['response_format'] = {'type': 'json_schema', 'json_schema': {
                     'name': 'docagent_response', 'strict': True, 'schema': strict_json_schema(schema)}}
                 payload['messages'] = [*messages, {'role': 'user', 'content':
@@ -107,11 +107,33 @@ class LLM:
                 status = exc.response.status_code
                 if status in (502, 503, 504) and attempt == 0:
                     continue
+                if status == 400:
+                    try:
+                        body = exc.response.json()
+                    except ValueError:
+                        body = None
+                    error = body.get('error') if isinstance(body, dict) else None
+                    error = error if isinstance(error, dict) else {}
+                    message = error.get('message')
+                    message = message.casefold() if isinstance(message, str) else ''
+                    param = error.get('param')
+                    schema_rejected = (error.get('code') == 'json_validate_failed' or
+                        message.startswith(('failed to generate json',
+                            'generated json does not match the expected schema')) or
+                        (isinstance(param, str) and param.startswith('response_format')))
+                    if self.provider == 'groq' and schema and schema_rejected:
+                        # Never log/return the provider's message or failed_generation: both can contain CV text.
+                        logger.warning('Provider rejected structured generation: status=400 category=invalid_schema')
+                        raise ProviderError('Le fournisseur n’a pas pu générer le format JSON attendu. Réessayez.',
+                            'invalid_schema', True) from None
+                    if error.get('code') == 'context_length_exceeded':
+                        raise ProviderError('La demande dépasse la taille acceptée par le modèle. '
+                            'Raccourcissez le profil ou la conversation.', 'input_limit') from None
                 code = {401:'authentication',403:'permission',404:'model_unavailable',429:'quota'}.get(status,'http_error')
                 text = {401:'Clé API refusée.',403:'Accès au modèle refusé.',
                     404:'Modèle introuvable. Vérifiez LLM_MODEL.',
                     429:'Quota API atteint. Attendez avant de réessayer.'}.get(status,
-                    f'Le fournisseur a refusé la requête (HTTP {status}). Vérifiez le modèle configuré.')
+                    f'Le fournisseur a refusé la requête (HTTP {status}). Vérifiez les paramètres du fournisseur.')
                 raise ProviderError(text, code, status in (429, 502, 503, 504)) from None
             except httpx.TimeoutException:
                 if attempt == 0:
@@ -127,8 +149,24 @@ class LLM:
     def structured(self, messages, schema):
         from pydantic import ValidationError
         conversation = list(messages)
+        force_json_object = False
         for attempt in range(2):
-            raw = self.complete(conversation, schema=schema.model_json_schema())
+            options = {'schema': schema.model_json_schema()}
+            if force_json_object:
+                options['strict_schema'] = False
+            try:
+                raw = self.complete(conversation, **options)
+            except ProviderError as exc:
+                if exc.code != 'invalid_schema' or self.provider != 'groq' or attempt:
+                    raise
+                # This consumes the same single repair budget as a Pydantic failure.
+                # JSON Object Mode still goes through all original Pydantic/evidence checks.
+                force_json_object = True
+                conversation += [{'role': 'user', 'content':
+                    'La génération du format JSON a échoué. Reprends la demande initiale avec '
+                    'tous les champs et les types du schéma. Rends uniquement les données JSON, '
+                    'sans recopier le schéma. Respecte les faits, les sources et leurs incertitudes.'}]
+                continue
             try:
                 return schema.model_validate_json(raw)
             except ValidationError as exc:

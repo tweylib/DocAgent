@@ -158,3 +158,154 @@ def test_quota_is_not_retried_or_hidden_by_schema_repair(provider, during_repair
     assert caught.value.code == 'quota'
     assert 'private-provider-body' not in str(caught.value)
     assert len(calls) == (2 if during_repair else 1)
+
+
+@pytest.mark.parametrize('error', [
+    {'code': 'json_validate_failed', 'message': 'private-CV-text', 'failed_generation': 'private-CV-text'},
+    {'message': 'Generated JSON does not match the expected schema. private-CV-text'},
+    {'message': 'Failed to generate JSON. private-CV-text'},
+    {'param': 'response_format.json_schema.schema', 'message': 'private-CV-text'}])
+def test_groq_generation_400_uses_one_validated_json_fallback(provider, error, caplog):
+    calls = []
+
+    def handler(request):
+        payload = json.loads(request.content)
+        calls.append(payload)
+        if len(calls) == 1:
+            assert payload['response_format']['type'] == 'json_schema'
+            return httpx.Response(400, json={'error': error})
+        assert payload['response_format'] == {'type': 'json_object'}
+        assert 'Schéma de validation' in payload['messages'][-1]['content']
+        assert 'private-CV-text' not in json.dumps(payload, ensure_ascii=False)
+        return answer(projection())
+
+    provider(handler)
+    assert LLM().structured([], RoleProjection).changes
+    assert len(calls) == 2
+    assert 'category=invalid_schema' in caplog.text
+    assert 'private-CV-text' not in caplog.text
+
+
+def test_json_fallback_still_rejects_incomplete_projection_without_third_call(provider):
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        if len(calls) == 1:
+            return httpx.Response(400, json={'error': {'code': 'json_validate_failed'}})
+        invalid = projection()
+        invalid['changes'] = ['Un seul changement.']
+        return answer(invalid)
+
+    provider(handler)
+    with pytest.raises(ProviderError) as caught:
+        LLM().structured([], RoleProjection)
+    assert caught.value.code == 'invalid_schema'
+    assert len(calls) == 2
+
+
+@pytest.mark.parametrize('first_is_http_error', [False, True])
+def test_http_failure_and_pydantic_failure_share_one_repair_budget(provider, first_is_http_error):
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        if not first_is_http_error and len(calls) == 1:
+            invalid = projection()
+            invalid['actions'] = []
+            return answer(invalid)
+        return httpx.Response(400, json={'error': {
+            'code': 'json_validate_failed', 'failed_generation': 'private-CV-text'}})
+
+    provider(handler)
+    with pytest.raises(ProviderError) as caught:
+        LLM().structured([], RoleProjection)
+    assert caught.value.code == 'invalid_schema'
+    assert 'modèle configuré' not in str(caught.value)
+    assert 'private-CV-text' not in str(caught.value)
+    assert len(calls) == 2
+
+
+def test_quota_on_json_fallback_stops_immediately(provider):
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        if len(calls) == 1:
+            return httpx.Response(400, json={'error': {'code': 'json_validate_failed'}})
+        return httpx.Response(429, text='private-provider-body')
+
+    provider(handler)
+    with pytest.raises(ProviderError) as caught:
+        LLM().structured([], RoleProjection)
+    assert caught.value.code == 'quota'
+    assert len(calls) == 2
+
+
+@pytest.mark.parametrize('body', [
+    {'error': {'code': 'unrelated_error', 'param': 'model', 'message': 'private-CV-text'}},
+    {'error': 'private-CV-text'}, {'error': ['private-CV-text']}, ['private-CV-text']])
+def test_unrelated_400_is_not_retried_or_exposed(provider, body, caplog):
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return httpx.Response(400, json=body)
+
+    provider(handler)
+    with pytest.raises(ProviderError) as caught:
+        LLM().structured([], RoleProjection)
+    assert caught.value.code == 'http_error'
+    assert len(calls) == 1
+    assert 'private-CV-text' not in str(caught.value) + caplog.text
+
+
+def test_non_json_400_is_not_retried_or_exposed(provider):
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return httpx.Response(400, text='private-provider-body')
+
+    provider(handler)
+    with pytest.raises(ProviderError) as caught:
+        LLM().structured([], RoleProjection)
+    assert caught.value.code == 'http_error'
+    assert 'private-provider-body' not in str(caught.value)
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize('provider_name,structured', [('gemini', True), ('groq', False)])
+def test_groq_schema_fallback_is_scoped_to_structured_groq_requests(provider, monkeypatch, provider_name, structured):
+    monkeypatch.setattr(config, 'PROVIDER', provider_name)
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return httpx.Response(400, json={'error': {'code': 'json_validate_failed'}})
+
+    provider(handler)
+    with pytest.raises(ProviderError) as caught:
+        if structured:
+            LLM().structured([], RoleProjection)
+        else:
+            LLM().complete([])
+    assert caught.value.code == 'http_error'
+    assert len(calls) == 1
+
+
+def test_context_size_error_is_actionable_and_not_retried(provider):
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return httpx.Response(400, json={'error': {
+            'code': 'context_length_exceeded', 'message': 'private-CV-text'}})
+
+    provider(handler)
+    with pytest.raises(ProviderError) as caught:
+        LLM().structured([], RoleProjection)
+    assert caught.value.code == 'input_limit'
+    assert 'Raccourcissez' in str(caught.value)
+    assert 'private-CV-text' not in str(caught.value)
+    assert len(calls) == 1

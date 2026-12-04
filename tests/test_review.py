@@ -273,6 +273,15 @@ def test_review_escapes_content_in_browser_and_has_no_inline_script(client):
     assert client.get('/api/health').json()['demo'] is True
 
 
+@pytest.mark.parametrize('revision,expected', [('a' * 40, 'a' * 40), ('private-not-a-revision', None)])
+def test_health_identifies_deployed_version_without_exposing_arbitrary_environment(client, monkeypatch, revision, expected):
+    monkeypatch.setenv('RENDER_GIT_COMMIT', revision)
+    health = client.get('/api/health').json()
+    assert health['version'] == client.app.version == '0.5.1'
+    assert health['revision'] == expected
+    assert 'private-not-a-revision' not in json.dumps(health)
+
+
 def test_reformulation_cannot_change_numeric_facts():
     request = AnalysisRequest(text='Nous avons 30 participant.')
     draft = ModelAnalysis(summary=[], proposals=[propose('30 participant', '40 participants')])

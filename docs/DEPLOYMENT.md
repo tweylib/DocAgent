@@ -23,6 +23,7 @@ Le fichier [render.yaml](../render.yaml) prépare un **Web Service Python gratui
 
 - Ouvrir l’URL dans une fenêtre privée : le musée doit apparaître.
 - Ouvrir `/api/health` sur ce même domaine : vérifier `status: "ok"`, `demo: false`, `model_configured: true` et `web_configured: true`. Cela vérifie la présence de la configuration, pas la validité des clés ni le quota restant.
+- Vérifier aussi `version` et `revision` : la version **0.5.1** gère les échecs de génération JSON renvoyés par Groq en HTTP 400 ; `revision` indique le commit réellement déployé sur Render. Après un push, comparer ce champ avec le dernier commit GitHub avant de retester.
 - Choisir **Archives du musée**, période **2006–2046**, et demander : « Comment pourrait évoluer le métier de développeur d’ici 2046 ? » Vérifier la réponse, ses sources et la variante **Parler 2046**.
 - Dans la projection métier, utiliser [ce CV fictif](profil-demo.md), confirmer les informations extraites, puis choisir **2040**. Les générations successives consomment plusieurs appels API.
 - Essayer **Contexte réel** avec la période **2006–2026** pour vérifier Tavily. Une période entièrement future ne déclenche pas de recherche web.

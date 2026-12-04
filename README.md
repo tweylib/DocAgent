@@ -66,6 +66,8 @@ Limites : **5 Mo**, PDF texte de **50 pages**, sans OCR ; **30 000 caractères**
 
 ## Démo en ligne
 
+[**Essayer DocAgent**](https://docagent-59bl.onrender.com/) · [CV fictif de démonstration](docs/profil-demo.md)
+
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tweylib/DocAgent)
 
 Déploiement préparé dans [render.yaml](render.yaml) : service Python **Free**, HTTPS, clés Groq/Tavily saisies uniquement dans Render. [Guide pas à pas et vérification](docs/DEPLOYMENT.md) · [CV fictif pour essayer](docs/profil-demo.md).
@@ -92,7 +94,7 @@ TAVILY_API_KEY=votre_cle_tavily
 
 Lancer avec `.\.venv\Scripts\python.exe main.py`. Musée : http://127.0.0.1:8000 ; atelier : `/review` ; **API et schémas des requêtes : `/docs`** ; statut : `/api/health`. Relancer après changement de configuration ou de corpus.
 
-Autres fournisseurs : `gemini`, `grok`, `compatible` avec `LLM_BASE_URL`. `demo` permet la navigation et l’exemple fixe de relecture ; les générations réelles exigent une API. Sur Groq GPT-OSS 20B/120B, la structure JSON est imposée par un schéma strict ; les autres modèles utilisent JSON mode. Pydantic conserve les contrôles de contenu et autorise au plus une correction du format. Certains incidents transitoires autorisent un seul nouvel essai ; les quotas restent explicites, sans répétition automatique.
+Autres fournisseurs : `gemini`, `grok`, `compatible` avec `LLM_BASE_URL`. `demo` permet la navigation et l’exemple fixe de relecture ; les générations réelles exigent une API. Sur Groq GPT-OSS 20B/120B, la structure JSON est demandée par schéma strict. Si Groq rejette cette génération, une reprise en JSON mode est validée par Pydantic. Ce repli et la correction de format partagent une seule tentative supplémentaire ; tous les contrôles de contenu sont conservés. Les autres modèles utilisent JSON mode. Certains incidents transitoires autorisent un seul nouvel essai ; les quotas restent explicites, sans répétition automatique.
 
 ## API et organisation
 
