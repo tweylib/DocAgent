@@ -1,9 +1,41 @@
 import json
 import logging
+from copy import deepcopy
 import httpx
 import config
 
 logger = logging.getLogger('docagent.provider')
+
+
+def strict_json_schema(schema):
+    """Constrain structure on Groq; retain content bounds in descriptions and locally."""
+    result = deepcopy(schema)
+    content_constraints = ('minLength', 'maxLength', 'pattern', 'format', 'minimum',
+        'maximum', 'exclusiveMinimum', 'exclusiveMaximum', 'multipleOf', 'minItems',
+        'maxItems', 'uniqueItems', 'minProperties', 'maxProperties')
+
+    def visit(node):
+        if isinstance(node, dict):
+            node.pop('default', None)
+            constraints = {key: node.pop(key) for key in content_constraints if key in node}
+            if constraints:
+                node['description'] = (node.get('description', '') +
+                    ' Contraintes applicatives à respecter : ' +
+                    json.dumps(constraints, ensure_ascii=False)).strip()
+            if node.get('type') == 'object':
+                node['additionalProperties'] = False
+                node['required'] = list(node.get('properties', {}))
+            for key in ('properties', '$defs', 'definitions'):
+                for value in node.get(key, {}).values():
+                    visit(value)
+            for key in ('items', 'additionalProperties', 'not', 'contains', 'if', 'then', 'else'):
+                visit(node.get(key))
+            for key in ('anyOf', 'oneOf', 'allOf', 'prefixItems'):
+                for value in node.get(key, []):
+                    visit(value)
+
+    visit(result)
+    return result
 
 
 class ProviderError(RuntimeError):
@@ -24,15 +56,25 @@ class LLM:
             raise ProviderError('Configuration incomplète : renseignez LLM_PROVIDER, LLM_MODEL et LLM_API_KEY dans .env.', 'configuration')
         payload = {'model': config.LLM_MODEL, 'messages': messages, 'temperature': 0,
                    'max_completion_tokens': 4096 if schema else 2000}
-        if self.provider == 'groq' and config.LLM_MODEL.startswith('openai/gpt-oss-'):
+        groq_oss = self.provider == 'groq' and config.LLM_MODEL in (
+            'openai/gpt-oss-20b', 'openai/gpt-oss-120b')
+        if groq_oss:
             payload.update(reasoning_effort='low', include_reasoning=False)
         if schema:
-            payload['response_format'] = {'type': 'json_object'}
-            payload['messages'] = [*messages, {'role': 'user', 'content':
-                'Réponds à la demande précédente avec un objet de DONNÉES JSON validé par le schéma ci-dessous. '
-                'Les noms de champs sont les clés de properties : remplis ces champs avec les valeurs demandées. '
-                'Ne recopie PAS la structure du schéma. Ses métadonnées ($defs, required, additionalProperties) sont des '
-                'règles de validation, pas des données à renvoyer. Schéma de validation : ' + json.dumps(schema, ensure_ascii=False)}]
+            if groq_oss:
+                payload['response_format'] = {'type': 'json_schema', 'json_schema': {
+                    'name': 'docagent_response', 'strict': True, 'schema': strict_json_schema(schema)}}
+                payload['messages'] = [*messages, {'role': 'user', 'content':
+                    'Retourne les données JSON demandées dans le format de réponse imposé. '
+                    'Remplis tous ses champs ; utilise les listes vides ou null lorsque le schéma le permet '
+                    'et que les données manquent. Ne recopie pas le schéma et n’invente pas de fait.'}]
+            else:
+                payload['response_format'] = {'type': 'json_object'}
+                payload['messages'] = [*messages, {'role': 'user', 'content':
+                    'Réponds à la demande précédente avec un objet de DONNÉES JSON validé par le schéma ci-dessous. '
+                    'Les noms de champs sont les clés de properties : remplis ces champs avec les valeurs demandées. '
+                    'Ne recopie PAS la structure du schéma. Ses métadonnées ($defs, required, additionalProperties) sont des '
+                    'règles de validation, pas des données à renvoyer. Schéma de validation : ' + json.dumps(schema, ensure_ascii=False)}]
         for attempt in range(2):
             try:
                 with httpx.Client(timeout=httpx.Timeout(60, connect=10)) as client:
@@ -84,7 +126,21 @@ class LLM:
 
     def structured(self, messages, schema):
         from pydantic import ValidationError
-        try:
-            return schema.model_validate_json(self.complete(messages, schema=schema.model_json_schema()))
-        except ValidationError:
-            raise ProviderError('La réponse IA ne respecte pas le format attendu. Aucune modification appliquée.', 'invalid_schema', True) from None
+        conversation = list(messages)
+        for attempt in range(2):
+            raw = self.complete(conversation, schema=schema.model_json_schema())
+            try:
+                return schema.model_validate_json(raw)
+            except ValidationError as exc:
+                if attempt == 0:
+                    errors = [{'field': list(error['loc']), 'type': error['type'],
+                        'bounds': {key: value for key, value in error.get('ctx', {}).items()
+                                   if key in ('min_length', 'max_length', 'ge', 'le')}}
+                        for error in exc.errors(include_input=False, include_url=False)[:8]]
+                    conversation += [{'role': 'assistant', 'content': raw},
+                        {'role': 'user', 'content':
+                            'Corrige uniquement le format de la réponse précédente : champs, types, '
+                            'tailles et éléments obligatoires. Respecte les données, les sources et '
+                            'leurs incertitudes ; aucun fait inventé. Erreurs de validation : ' +
+                            json.dumps(errors, ensure_ascii=False)}]
+        raise ProviderError('La réponse IA ne respecte pas le format attendu après une tentative de correction. Réessayez avec une demande plus courte.', 'invalid_schema', True) from None

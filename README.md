@@ -92,7 +92,7 @@ TAVILY_API_KEY=votre_cle_tavily
 
 Lancer avec `.\.venv\Scripts\python.exe main.py`. Musée : http://127.0.0.1:8000 ; atelier : `/review` ; **API et schémas des requêtes : `/docs`** ; statut : `/api/health`. Relancer après changement de configuration ou de corpus.
 
-Autres fournisseurs : `gemini`, `grok`, `compatible` avec `LLM_BASE_URL`. `demo` permet la navigation et l’exemple fixe de relecture ; les générations réelles exigent une API. JSON mode est validé par Pydantic ; certains incidents transitoires autorisent un seul nouvel essai, les quotas sont signalés explicitement.
+Autres fournisseurs : `gemini`, `grok`, `compatible` avec `LLM_BASE_URL`. `demo` permet la navigation et l’exemple fixe de relecture ; les générations réelles exigent une API. Sur Groq GPT-OSS 20B/120B, la structure JSON est imposée par un schéma strict ; les autres modèles utilisent JSON mode. Pydantic conserve les contrôles de contenu et autorise au plus une correction du format. Certains incidents transitoires autorisent un seul nouvel essai ; les quotas restent explicites, sans répétition automatique.
 
 ## API et organisation
 
