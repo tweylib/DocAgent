@@ -20,15 +20,15 @@ Parcours du musée : **Archiviste ou Éclaireur → Conservateur → vérificati
 
 ## Architecture visuelle
 
-**Fonctionnalités, outils et données.** Flèches pleines : parcours ou utilisation d’un outil ; pointillés : appels au fournisseur LLM partagé. Cliquez sur un schéma pour l’agrandir.
+**Vue d’ensemble.** Une interface, une orchestration et trois outils partagés. Traits pleins : parcours du visiteur ; pointillés : outils mobilisés selon la fonctionnalité. Cliquez sur un schéma pour l’agrandir.
 
-[![Architecture de DocAgent : interface, API, fonctions, RAG, services et stockage](docs/architecture-overview.svg)](docs/architecture-overview.svg)
+[![Vue simplifiée de DocAgent : interface, orchestration, outils et résultats](docs/architecture-overview.svg)](docs/architecture-overview.svg)
 
 **Interaction des agents.** Le musée suit le choix archives/web du visiteur ; le chat générique conserve le routeur et les trois agents d’origine.
 
 [![Graphes des agents du musée et du chat générique](docs/architecture-agents.svg)](docs/architecture-agents.svg)
 
-Sources Mermaid modifiables : [vue d’ensemble](docs/architecture-overview.mmd) · [agents](docs/architecture-agents.mmd). SQLite reçoit les analyses et décisions, pas les CV/projections. Le MCP prévu n’est pas encore connecté.
+Versions Mermaid modifiables : [vue d’ensemble](docs/architecture-overview.mmd) · [agents](docs/architecture-agents.mmd). SQLite reçoit les analyses et décisions, pas les CV/projections. Le MCP prévu n’est pas encore connecté.
 
 ## RAG, filtre temporel et cylindre
 

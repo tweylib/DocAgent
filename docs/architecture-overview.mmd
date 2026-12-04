@@ -1,29 +1,20 @@
 flowchart TB
-    UI["Interface française<br/>Conservateur · cylindre · CV · atelier"] --> API["FastAPI · API HTTP"]
-    API --> TIME["Années Du / Au<br/>Intervalles et contextes voisins"]
-    API --> GUIDE["Guide du musée<br/>Graphe LangGraph"]
-    API --> CV["CV : profil confirmé<br/>Projection du métier"]
-    API --> REVIEW["Révision documentaire<br/>Décisions du visiteur"]
-    TIME --> CORPUS[("Corpus local 2006–2046<br/>75 repères et projections")]
-    GUIDE -->|Archives| RAG["RAG lexical et temporel"]
-    CV -->|Scénarios futurs| RAG
-    RAG --> CORPUS
-    GUIDE -->|Contexte réel| WEB["Tavily · recherche web datée"]
-    GUIDE -->|Réponse claire| FUTURE["Parler 2046<br/>Réécriture et glossaire"]
-    CV -->|Bilan métier| FUTURE
-    REVIEW -->|Texte approuvé, à la demande| FUTURE
-    FUTURE --> LEXICON[("Lexique fictif<br/>Règles et références de langue")]
-    GUIDE -.-> LLM["Fournisseur LLM configuré<br/>Groq, Gemini, Grok ou compatible"]
-    CV -.-> LLM
-    REVIEW -.-> LLM
-    FUTURE -.-> LLM
-    REVIEW --> DB[("SQLite<br/>Originaux et décisions")]
-    REVIEW --> EXPORT["Exports TXT / MD / JSON"]
-    CV --> EXPORT
-    FUTURE -->|CV et documents| EXPORT
-    classDef feature fill:#FFF3E0,stroke:#B45309,color:#1B1B1A
+    UI["Interface française<br/>Questions · CV · documents<br/>Période Du / Au : 2006–2046"]
+    APP["FastAPI + LangGraph<br/>Guide du musée · projection métier · relecture"]
+    RESULT["Résultats<br/>Français clair + Parler 2046<br/>Sources · conseils · exports"]
+    RAG["Archives du musée<br/>RAG + filtre temporel"]
+    WEB["Recherche web<br/>Tavily · contexte réel"]
+    LLM["Modèle IA partagé<br/>Synthèse + langue du futur"]
+
+    UI --> APP
+    APP --> RESULT
+    APP -.-> RAG
+    APP -.-> WEB
+    APP -.-> LLM
+
+    classDef interface fill:#F7F6F2,stroke:#55554F,color:#1B1B1A
+    classDef core fill:#FFF3E0,stroke:#B45309,color:#1B1B1A
     classDef tool fill:#E8F0F7,stroke:#2F5D8C,color:#1B1B1A
-    classDef data fill:#F7F6F2,stroke:#55554F,color:#1B1B1A
-    class TIME,GUIDE,CV,REVIEW,FUTURE feature
-    class API,RAG,WEB,LLM,EXPORT tool
-    class CORPUS,LEXICON,DB data
+    class UI,RESULT interface
+    class APP core
+    class RAG,WEB,LLM tool
